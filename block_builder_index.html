@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block Builder - Learn Programming Through Play</title>
+    <link rel="stylesheet" href="block_builder_style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- Header with game info and controls -->
+        <header id="gameHeader">
+            <div class="header-left">
+                <h1>🧩 Block Builder</h1>
+                <div id="levelInfo">
+                    <span>Level: <span id="currentLevel">1</span></span>
+                    <span>Goal: <span id="levelGoal">Reach the star!</span></span>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button id="runBtn" class="control-btn run-btn">
+                    <span class="btn-icon">▶️</span>
+                    Run Code
+                </button>
+                <button id="stepBtn" class="control-btn step-btn">
+                    <span class="btn-icon">⏯️</span>
+                    Step Through
+                </button>
+                <button id="stopBtn" class="control-btn stop-btn">
+                    <span class="btn-icon">⏹️</span>
+                    Stop
+                </button>
+                <button id="resetBtn" class="control-btn reset-btn">
+                    <span class="btn-icon">🔄</span>
+                    Reset
+                </button>
+            </div>
+        </header>
+
+        <div id="gameContent">
+            <!-- Block Palette - Available code blocks -->
+            <aside id="blockPalette">
+                <h3>Code Blocks</h3>
+                
+                <div class="block-category" data-category="movement">
+                    <h4>🚶 Movement</h4>
+                    <div class="block-list">
+                        <div class="code-block" data-type="move" draggable="true">
+                            <div class="block-icon">→</div>
+                            <div class="block-text">Move Forward</div>
+                        </div>
+                        <div class="code-block" data-type="turn-left" draggable="true">
+                            <div class="block-icon">↺</div>
+                            <div class="block-text">Turn Left</div>
+                        </div>
+                        <div class="code-block" data-type="turn-right" draggable="true">
+                            <div class="block-icon">↻</div>
+                            <div class="block-text">Turn Right</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="block-category" data-category="actions" style="display: none;">
+                    <h4>⚡ Actions</h4>
+                    <div class="block-list">
+                        <div class="code-block" data-type="collect" draggable="true">
+                            <div class="block-icon">🎯</div>
+                            <div class="block-text">Collect Item</div>
+                        </div>
+                        <div class="code-block" data-type="use-key" draggable="true">
+                            <div class="block-icon">🔑</div>
+                            <div class="block-text">Use Key</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="block-category" data-category="loops" style="display: none;">
+                    <h4>🔄 Loops</h4>
+                    <div class="block-list">
+                        <div class="code-block container-block" data-type="repeat" draggable="true">
+                            <div class="block-header">
+                                <div class="block-icon">🔄</div>
+                                <div class="block-text">Repeat <input type="number" class="block-input" value="3" min="1" max="10"></div>
+                            </div>
+                            <div class="block-body">
+                                <div class="drop-zone" data-accepts="any"></div>
+                            </div>
+                        </div>
+                        <div class="code-block container-block" data-type="while" draggable="true">
+                            <div class="block-header">
+                                <div class="block-icon">⏳</div>
+                                <div class="block-text">While</div>
+                                <select class="block-select">
+                                    <option value="path-clear">Path is Clear</option>
+                                    <option value="item-present">Item Present</option>
+                                </select>
+                            </div>
+                            <div class="block-body">
+                                <div class="drop-zone" data-accepts="any"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="block-category" data-category="conditions" style="display: none;">
+                    <h4>🤔 Conditions</h4>
+                    <div class="block-list">
+                        <div class="code-block container-block" data-type="if" draggable="true">
+                            <div class="block-header">
+                                <div class="block-icon">❓</div>
+                                <div class="block-text">If</div>
+                                <select class="block-select">
+                                    <option value="wall-ahead">Wall Ahead</option>
+                                    <option value="item-ahead">Item Ahead</option>
+                                    <option value="can-move">Can Move</option>
+                                </select>
+                            </div>
+                            <div class="block-body">
+                                <div class="drop-zone" data-accepts="any"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="block-category" data-category="sensors" style="display: none;">
+                    <h4>👁️ Sensors</h4>
+                    <div class="block-list">
+                        <div class="code-block" data-type="check-wall" draggable="true">
+                            <div class="block-icon">🧱</div>
+                            <div class="block-text">Check for Wall</div>
+                        </div>
+                        <div class="code-block" data-type="check-item" draggable="true">
+                            <div class="block-icon">🔍</div>
+                            <div class="block-text">Check for Item</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main game area -->
+            <main id="gameMain">
+                <!-- Workspace where students build programs -->
+                <section id="workspace">
+                    <h3>Your Program</h3>
+                    <div id="programArea">
+                        <div id="startBlock" class="system-block">
+                            <div class="block-icon">🚀</div>
+                            <div class="block-text">Start</div>
+                        </div>
+                        <div id="dropZone" class="main-drop-zone">
+                            <div class="drop-hint">Drag code blocks here to build your program</div>
+                        </div>
+                        <div id="endBlock" class="system-block">
+                            <div class="block-icon">🏁</div>
+                            <div class="block-text">End</div>
+                        </div>
+                    </div>
+                    
+                    <div id="workspaceControls">
+                        <button id="clearBtn" class="workspace-btn">
+                            <span class="btn-icon">🗑️</span>
+                            Clear All
+                        </button>
+                        <button id="undoBtn" class="workspace-btn">
+                            <span class="btn-icon">↶</span>
+                            Undo
+                        </button>
+                        <button id="hintBtn" class="workspace-btn">
+                            <span class="btn-icon">💡</span>
+                            Hint
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Game world visualization -->
+                <section id="gameWorld">
+                    <h3>Game World</h3>
+                    <div id="gameCanvas">
+                        <canvas id="worldCanvas" width="400" height="400"></canvas>
+                        <div id="executionOverlay">
+                            <div id="executionHighlight"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="gameStats">
+                        <div class="stat-item">
+                            <span class="stat-label">Steps:</span>
+                            <span id="stepCount">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Items:</span>
+                            <span id="itemCount">0/1</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Status:</span>
+                            <span id="gameStatus">Ready</span>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Progress and level selection -->
+        <footer id="gameFooter">
+            <div id="progressSection">
+                <h4>Progress</h4>
+                <div id="levelProgress">
+                    <div class="progress-bar">
+                        <div id="progressFill" style="width: 0%"></div>
+                    </div>
+                    <span id="progressText">0/30 levels completed</span>
+                </div>
+            </div>
+            
+            <div id="levelSelection">
+                <button id="prevLevelBtn" class="nav-btn">← Previous</button>
+                <span id="levelDisplay">Level 1: First Steps</span>
+                <button id="nextLevelBtn" class="nav-btn">Next →</button>
+            </div>
+            
+            <div id="achievements">
+                <h4>Achievements</h4>
+                <div id="badgeContainer">
+                    <div class="achievement-badge locked" data-achievement="first-steps">
+                        <span class="badge-icon">🎯</span>
+                        <span class="badge-name">First Steps</span>
+                    </div>
+                    <div class="achievement-badge locked" data-achievement="loop-master">
+                        <span class="badge-icon">🔄</span>
+                        <span class="badge-name">Loop Master</span>
+                    </div>
+                    <div class="achievement-badge locked" data-achievement="logic-genius">
+                        <span class="badge-icon">🧠</span>
+                        <span class="badge-name">Logic Genius</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Modal dialogs -->
+        <div id="successModal" class="modal hidden">
+            <div class="modal-content success">
+                <h2>🎉 Level Complete!</h2>
+                <p id="successMessage">Great job! You solved the puzzle!</p>
+                <div id="levelStats">
+                    <div class="stat-row">
+                        <span>Steps used:</span>
+                        <span id="finalSteps">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Blocks used:</span>
+                        <span id="finalBlocks">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Efficiency:</span>
+                        <span id="efficiencyRating">⭐⭐⭐</span>
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button id="nextLevelModalBtn" class="modal-btn primary">Next Level</button>
+                    <button id="replayLevelBtn" class="modal-btn secondary">Play Again</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="hintModal" class="modal hidden">
+            <div class="modal-content info">
+                <h2>💡 Hint</h2>
+                <p id="hintText">Try using the movement blocks to guide your character!</p>
+                <div class="modal-buttons">
+                    <button id="closeHintBtn" class="modal-btn primary">Got it!</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="errorModal" class="modal hidden">
+            <div class="modal-content error">
+                <h2>⚠️ Oops!</h2>
+                <p id="errorText">Your character hit a wall. Try a different approach!</p>
+                <div class="modal-buttons">
+                    <button id="closeErrorBtn" class="modal-btn primary">Try Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="block_builder_game.js"></script>
+</body>
+</html>
